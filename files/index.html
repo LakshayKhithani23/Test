@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="">
+        <label for="amount">Enter amount:</label>
+        <input type="number" name="amount" id="amount">
+        <select  id="from">
+            <option value="AED">AED</option>
+            <option value="INR">INR</option>
+            <option value="USD">USD</option>
+        </select>
+        <select  id="to">
+            <option value="AED">AED</option>
+            <option value="INR">INR</option>
+            <option value="USD">USD</option>
+        </select>
+        
+        <button type="button" id="btn">Submit</button>
+    </form>
+</body>
+<script>
+   
+    let btn=document.querySelector("#btn")
+    async function fun()
+    {
+        const promise1=await fetch("https://v6.exchangerate-api.com/v6/48e815bc4f7c00daaa355cdf/latest/USD")
+        const value1=await promise1.json()
+    
+         const keyValue=value1.conversion_rates
+         keyValue.forEach(element => {
+             let option=document.createElement("option")
+             option.textContent=element
+             from.append(option)
+         });
+       
+       
+    }
+    fun()
+     btn.addEventListener('click',()=>
+    {   
+            let amount=document.querySelector("#amount").value
+        let from=document.querySelector("#from").value
+        let to=document.querySelector("#to").value
+        async function processData() {
+            const prom1 = await fetch(`https://v6.exchangerate-api.com/v6/48e815bc4f7c00daaa355cdf/pair/${from}/${to}/${amount}`)
+            const value = await prom1.json()
+        console.log(value.conversion_result)
+
+        }
+        processData()
+
+
+    })
+        
+</script>
+</html>
