@@ -30,12 +30,21 @@
     {
         const promise1=await fetch("https://v6.exchangerate-api.com/v6/48e815bc4f7c00daaa355cdf/latest/USD")
         const value1=await promise1.json()
-    
-         const keyValue=value1.conversion_rates
-         keyValue.forEach(element => {
-             let option=document.createElement("option")
-             option.textContent=element
-             from.append(option)
+        let from1=document.querySelector("#from")
+        let to1=document.querySelector("#to")
+
+         
+         let currencies=Object.keys(value1.conversion_rates)
+         console.log(currencies)
+         currencies.forEach(element => {
+             let option1=document.createElement("option")
+             let option2=document.createElement("option")
+
+             option1.textContent=element
+             from1.append(option1)
+             option2.textContent=element
+             to1.append(option2)
+             
          });
        
        
